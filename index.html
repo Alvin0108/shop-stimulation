@@ -1,0 +1,110 @@
+﻿<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kedai Kita • Restaurant Tycoon</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#563d2b;--gold:#f1c678;--outlet-accent:#e7ad68;--outlet-panel:#23564b}
+body{margin:0;color:#fff1cf;background:radial-gradient(ellipse at 50% 0%,#3b6958,#142e2d);background-attachment:fixed;font:14px "Segoe UI",system-ui,sans-serif}
+main{width:min(1180px,96%);margin:18px auto}
+button{font:750 13px "Segoe UI",system-ui;cursor:pointer;min-height:38px;border:2px solid #18382b;border-radius:10px;padding:8px 13px;background:linear-gradient(#559370,#33704e);color:#fff9df;box-shadow:0 3px #102b24,inset 0 1px #ffffff30;touch-action:manipulation}
+button:hover{filter:brightness(1.09)}button:active{transform:translateY(2px);box-shadow:0 1px #102b24}
+button:focus-visible{outline:3px solid #ffd071;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+header{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:10px;align-items:stretch}
+header>div{min-width:0;padding:11px 14px;border:2px solid #825736;border-radius:12px;background:linear-gradient(#fff1c8,#f0ce87);color:var(--ink);box-shadow:0 3px #102b24}
+header>div:first-child{padding:2px 0;border:0;background:none;box-shadow:none;align-self:center}
+h1{margin:0;color:#ffe5a5;font:italic bold 36px Georgia;letter-spacing:-1.5px;text-shadow:0 3px #634535}
+small{display:block;font-size:10px;font-weight:800;letter-spacing:1.2px;margin-bottom:4px;color:#7f6245}
+header>div:first-child small{font-size:9px;color:#c2d6b8;letter-spacing:2px}
+strong{font-size:22px;font-weight:850;line-height:1.2;letter-spacing:-.3px}
+#cash{color:#276b4e}#rating{color:#9e6424}
+#identity{font:italic 14px Georgia;color:#ecd6ac;text-align:center;margin:13px 0 4px}
+#operations{text-align:center;color:#bfd2b8;font-size:12px;line-height:1.5}
+#outletbar{display:flex;gap:8px;overflow-x:auto;padding:11px 2px 8px;scrollbar-width:thin}
+#outletbar button{flex-shrink:0;min-height:36px;font-size:12px;background:var(--outlet-panel)}
+#outletbar button.selected{background:var(--outlet-accent);color:#4d362a;border-color:#d4b981}
+#rush{display:flex;align-items:center;gap:12px;background:#183a31;border:1px solid #799071;border-radius:10px;margin:6px 0 12px;padding:8px 12px;font-size:12px}
+#heat{min-width:100px;color:#ffcd7d;font-size:12px;letter-spacing:.5px}
+#boost{color:#e3d6b0;font-size:12px}#meter{flex:1;width:0;min-width:35px;height:11px;accent-color:#ed9f37}
+#rush.hot{background:#873324;border-color:#ffb253}
+#rush.ready{background:#624321;border-color:#ffcf73}#fever-start{flex-shrink:0;background:#f5ba5c;color:#382819;border-color:#ffd28c}#fever-start[hidden]{display:none}#period{font-size:12px;color:#ffe7b8;line-height:1.5;margin:0 2px 10px}#floor button.priority{outline:4px solid #ffcf68;outline-offset:-4px;background:#ffcf6840}
+.scene-scroll{overflow-x:auto;padding:2px 3px 7px;scrollbar-color:#b5a877 #1a3c33}
+section{position:relative;border:4px solid var(--outlet-accent);border-radius:16px;overflow:hidden;background:#213e38;box-shadow:0 4px #102a25}
+canvas{display:block;width:100%}
+#floor{position:absolute;inset:35% 19.67% 1% 20.49%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr}
+#floor button{background:transparent;border:0;padding:0;box-shadow:none;min-height:0;transform:none}
+#floor button:hover{background:#fff4b521}
+aside{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #6b8668;border-radius:11px;background:var(--outlet-panel);padding:9px 12px;margin-top:7px;min-height:56px}
+#msg{font-size:13px;line-height:1.5;flex:1}
+#open{flex-shrink:0;min-width:125px;background:linear-gradient(#ffdc8b,#eab25b);color:#573923;border-color:#85562f;box-shadow:0 3px #684329}
+.hint{display:flex;justify-content:space-between;gap:12px;margin:9px 2px;color:#b2c8ae;font-size:11px;line-height:1.5}
+nav{display:flex;justify-content:center;gap:8px;margin:15px 0 12px}
+nav button{min-width:130px;font-size:13px;padding:10px 14px;background:var(--outlet-panel)}
+nav button.on{background:linear-gradient(#ffe4a3,#e9b96a);color:#543921;border-color:#b78548}
+#panel{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px;background:var(--outlet-panel);border:1px solid #71876a;border-radius:14px;scrollbar-color:#a5b489 #214738;box-shadow:0 4px #102b24}
+#panel[hidden]{display:none}
+article{display:flex;align-items:center;align-content:start;flex-wrap:wrap;gap:9px;flex:0 0 260px;padding:14px;border:2px solid #bd985c;border-radius:12px;background:linear-gradient(#fff2d2,#f1dba9);color:var(--ink);scroll-snap-align:start}
+article:before{content:attr(data-icon);display:block;flex-basis:100%;font-size:28px;line-height:1.2;text-align:left;margin-bottom:1px}
+article[data-icon=""]:before{display:none}
+article>div:first-child{flex:1 0 100%;min-width:0}
+article b{font-size:14px;line-height:1.4;font-weight:800}
+article span{display:block;font-size:12px;line-height:1.55;color:#7b6347;margin-top:6px}
+article button{font-size:12px;padding:7px 10px;min-height:34px}
+article>button:last-child{margin-left:auto}
+footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 2px;color:#9eb7a3;font-size:11px;line-height:1.5}
+#reset{background:none;color:#bcb29a;border:0;box-shadow:none;text-decoration:underline;font-size:11px;flex-shrink:0}
+dialog{background:#fff1cc;color:var(--ink);border:3px solid #a87237;border-radius:16px;max-width:min(560px,92vw);padding:23px;box-shadow:0 20px 80px #081e23}
+dialog::backdrop{background:#0c262cc9}dialog p{line-height:1.6}#awaylist{max-height:40vh;overflow:auto}
+body[data-concept="0"]{--outlet-accent:#e7ad68;--outlet-panel:#23564b}
+body[data-concept="1"]{--outlet-accent:#b5c69b;--outlet-panel:#374d39;background-image:radial-gradient(ellipse at 50% 0%,#627b57,#1b2c23)}
+body[data-concept="2"]{--outlet-accent:#e9b859;--outlet-panel:#702e24;background-image:radial-gradient(ellipse at 50% 0%,#875039,#2e1d1b)}
+body[data-concept="3"]{--outlet-accent:#e38f60;--outlet-panel:#363d40;background-image:radial-gradient(ellipse at 50% 0%,#574139,#161f24)}
+@media(max-width:760px){
+ main{margin:12px auto}header{grid-template-columns:repeat(4,1fr);gap:6px}
+ header>div:first-child{grid-column:1/-1;text-align:center;padding-bottom:7px}h1{font-size:32px}
+ header>div{padding:10px 7px;border-radius:10px}strong{font-size:17px}small{font-size:9px;letter-spacing:.6px}
+ #identity{font-size:13px}#operations{font-size:11px}#boost{font-size:11px}
+ #rush{gap:8px;padding:8px;flex-wrap:wrap}#heat{min-width:85px;font-size:11px}#fever-start{min-height:36px}#period{text-align:center}
+ section{min-width:760px}#msg{font-size:12px}#open{min-width:96px}
+ nav{gap:5px}nav button{min-width:0;flex:1;padding:9px 5px;font-size:12px}
+ article{flex-basis:245px}.hint{font-size:10px}footer{flex-wrap:wrap}
+ .scene-scroll:after{content:"Swipe sideways to explore the restaurant";display:block;font-size:11px;color:#bfd2b8;padding-top:6px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* Status and progression use one visual hierarchy. */
+small{color:#6e5036}#operations{color:#d4e1ca}.hint,footer{color:#c6d8be}
+article span{color:#624d35;font-size:13px}
+#outletbar button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:118px}
+#outletbar [data-status]:after{content:attr(data-status);font-size:10px;font-weight:650;color:#d2e9c8}
+#outletbar .selected[data-status]:after{color:#493b2d}
+#outletbar [data-tone="alert"]{border-color:#ffad76;box-shadow:0 0 0 1px #dc753c}
+#outletbar [data-tone="warn"]{border-color:#f1cc65}
+#outletbar [data-tone="good"]:after{color:#bfffc2}
+#outletbar .selected[data-tone="good"]:after{color:#235839}
+#mission{display:flex;align-items:center;gap:14px;margin-top:10px;padding:10px 12px;background:#18392f;border:1px solid #9caa76;border-radius:12px}
+#mission>div{flex:1;min-width:100px}
+#mission progress{width:100%;height:10px;accent-color:#e9b556}
+#mission span{display:block;color:#d4ddc6;font-size:12px;margin-top:3px}
+#goal-title{background:none;border:0;box-shadow:none;padding:4px;color:#ffe2a1;font-size:13px;text-align:left}
+#goal-claim{font-size:12px;background:#b48336;color:#fff7df;min-width:115px}
+#goal-claim:disabled{opacity:.75;background:#314e3e;color:#d4ddc6}
+#event-strip{display:flex;align-items:center;gap:16px;justify-content:space-between;background:#6d3c2c;border:1px solid #f0b576;padding:12px;border-radius:12px;margin:10px 0}
+#event-strip span{display:block;font-size:12px;line-height:1.5;color:#fff1d8;margin-top:4px}
+#event-strip button{flex-shrink:0;background:#cf9653;color:#392e23}
+#event-strip[hidden],#event-action[hidden]{display:none}
+#sound{min-width:105px;white-space:nowrap}
+nav{flex-wrap:wrap}
+@media(max-width:760px){#mission{gap:8px;flex-wrap:wrap}#goal-title{flex-basis:100%}#event-strip{align-items:flex-start;flex-wrap:wrap}nav button{flex:1 0 28%}}
+@media(max-width:760px){aside{flex-wrap:wrap}#msg{flex-basis:100%}#sound,#open{flex:1;min-width:0}}
+</style>
+<main><header><div><small>24 JAM • MAMAK TYCOON</small><h1>Kedai Kita</h1></div><div><small id="day"></small><strong id="time"></strong></div><div><small>GROUP FUNDS</small><strong id="cash"></strong></div><div><small>RATING</small><strong id="rating"></strong></div><div><small>OUTLET SERVED</small><strong id="served"></strong></div></header>
+<div id="identity"></div><div id="operations" role="status"></div><div id="outletbar"></div><div id="rush"><b id="heat"></b><progress id="meter"></progress><div id="boost"></div><button id="fever-start" hidden>Start Fever</button></div><div id="period" role="status"></div><div id="event-strip" hidden><div><b id="event-title"></b><span id="event-detail"></span></div><button id="event-action"></button></div><div class="scene-scroll"><section><canvas width="1220" height="480"></canvas><div id="floor"></div></section></div>
+<aside><div id="msg" role="status"></div><button id="sound" aria-pressed="false">🔇 Sound off</button><button id="open">Hire staff</button></aside>
+<div id="mission"><button id="goal-title"></button><div><progress id="goal-progress"></progress><span id="goal-detail"></span></div><button id="goal-claim"></button></div><div class="hint"><div>Staff work automatically &middot; Tap a VIP or impatient table to prioritize it</div><div>Save Fever for a busy period &middot; 1 game day = 4 minutes</div></div><nav aria-label="Restaurant management"></nav><div id="panel"></div>
+<footer><div id="save">Autosaved on this device · Every outlet runs continuously. Offline earnings are estimated when you return.</div><button id="reset">New business</button></footer></main>
+<dialog id="welcome"><h2>Welcome back, boss</h2><p id="away"></p><div id="awaylist"></div><button id="dismiss">Back to business</button></dialog>
+<script src="business.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+<script src="audio.js"></script>
+</html>
